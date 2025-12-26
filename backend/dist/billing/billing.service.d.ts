@@ -1,0 +1,38 @@
+import { Repository } from 'typeorm';
+import { ConfigService } from '@nestjs/config';
+import Stripe from 'stripe';
+import { SubscriptionPlan } from './entities/subscription-plan.entity';
+import { TenantSubscription } from './entities/tenant-subscription.entity';
+import { Invoice } from './entities/invoice.entity';
+import { TenantsService } from '../tenants/tenants.service';
+import { FeaturesService } from '../features/features.service';
+export declare class BillingService {
+    private plansRepository;
+    private subscriptionsRepository;
+    private invoicesRepository;
+    private tenantsService;
+    private featuresService;
+    private configService;
+    private stripe;
+    constructor(plansRepository: Repository<SubscriptionPlan>, subscriptionsRepository: Repository<TenantSubscription>, invoicesRepository: Repository<Invoice>, tenantsService: TenantsService, featuresService: FeaturesService, configService: ConfigService);
+    getPlans(): Promise<SubscriptionPlan[]>;
+    getPlan(id: string): Promise<SubscriptionPlan>;
+    getOrCreateStripeCustomer(tenantId: string, email: string): Promise<string>;
+    createSubscription(tenantId: string, planId: string, billingCycle: 'monthly' | 'yearly', paymentMethodId?: string): Promise<TenantSubscription>;
+    getSubscription(tenantId: string): Promise<TenantSubscription | null>;
+    cancelSubscription(tenantId: string): Promise<TenantSubscription>;
+    updateSubscription(tenantId: string, newPlanId: string, billingCycle: 'monthly' | 'yearly'): Promise<TenantSubscription>;
+    getInvoices(tenantId: string): Promise<Invoice[]>;
+    getInvoice(tenantId: string, id: string): Promise<Invoice>;
+    createInvoice(tenantId: string, subscriptionId: string, amount: number, taxAmount?: number, stripeInvoiceId?: string): Promise<Invoice>;
+    markInvoicePaid(invoiceId: string): Promise<Invoice>;
+    handleStripeWebhook(event: Stripe.Event): Promise<void>;
+    private handleInvoicePaymentSucceeded;
+    private handleInvoicePaymentFailed;
+    private handleSubscriptionUpdated;
+    private handleSubscriptionDeleted;
+    private getOrCreateStripePrice;
+    private mapStripeStatus;
+    private generateInvoiceNumber;
+    createCheckoutSession(tenantId: string, planId: string, billingCycle: 'monthly' | 'yearly', successUrl: string, cancelUrl: string): Promise<string>;
+}

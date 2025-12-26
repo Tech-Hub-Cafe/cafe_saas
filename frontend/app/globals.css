@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+  
+  /* GlassBox CSS Variables */
+  --glass-bg-opacity: 0.3;
+  --glass-bg-color: 255, 255, 255;
+  --glass-border-opacity: 0.3;
+  --glass-border-color: 34, 197, 94;
+  --glass-blur: 12px;
+  --glass-radius: 1.5rem;
+  --glass-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --glass-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+/* GlassBox Component Styles */
+.glass-box {
+  position: relative;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  background-color: rgba(var(--glass-bg-color), var(--glass-bg-opacity));
+  border: 1px solid rgba(var(--glass-border-color), var(--glass-border-opacity));
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-shadow);
+  transition: var(--glass-transition);
+  overflow: hidden;
+}
+
+.glass-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(var(--glass-bg-color), 0.5),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.glass-box:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* GlassBox Variants */
+.glass-box-sm {
+  --glass-blur: 8px;
+  --glass-radius: 0.5rem;
+}
+
+.glass-box-lg {
+  --glass-blur: 16px;
+  --glass-radius: 1rem;
+}
+
+.glass-box-xl {
+  --glass-blur: 20px;
+  --glass-radius: 1.25rem;
+}
+
+.glass-box-intense {
+  --glass-bg-opacity: 0.4;
+  --glass-blur: 16px;
+}
+
+.glass-box-subtle {
+  --glass-bg-opacity: 0.2;
+  --glass-blur: 8px;
+}
+
+/* Header padding override */
+@media (min-width: 1024px) {
+  .lg\:px-1 {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+}
+
